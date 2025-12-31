@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Click to Copy Programs</title>
+
+<style>
+body {
+    background-color: #0f172a;
+    color: #e5e7eb;
+    font-family: monospace;
+    padding: 30px;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+.program {
+    background-color: #020617;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.program:hover {
+    border-color: #38bdf8;
+}
+
+.program::after {
+    content: "Click to Copy";
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+pre {
+    margin: 0;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📄 OOP / C++ Programs</h1>
+<p>Click on any program to copy it</p>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 1
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cout &lt;&lt; "Enter three numbers: ";
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+    int largest = (a &gt; b) ? ((a &gt; c) ? a : c) : ((b &gt; c) ? b : c);
+    cout &lt;&lt; "The largest number is: " &lt;&lt; largest &lt;&lt; endl;
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 2
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; "Enter number of elements: ";
+    cin &gt;&gt; n;
+
+    int arr[n];
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; arr[i];
+
+    sort(arr, arr + n);
+    cout &lt;&lt; "Ascending order: ";
+    for (int i : arr) cout &lt;&lt; i &lt;&lt; " ";
+
+    sort(arr, arr + n, greater&lt;int&gt;());
+    cout &lt;&lt; "\nDescending order: ";
+    for (int i : arr) cout &lt;&lt; i &lt;&lt; " ";
+
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 3
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+    string name;
+    int roll;
+    float m1, m2;
+
+public:
+    void input() {
+        cin.ignore();
+        getline(cin, name);
+        cin &gt;&gt; roll &gt;&gt; m1 &gt;&gt; m2;
+    }
+
+    void display() {
+        cout &lt;&lt; "Total: " &lt;&lt; (m1 + m2);
+    }
+};
+
+int main() {
+    Student s;
+    s.input();
+    s.display();
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 4
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class BankEmployee {
+    string name;
+    long acc;
+    float bal;
+
+public:
+    void input() {
+        cin.ignore();
+        getline(cin, name);
+        cin &gt;&gt; acc &gt;&gt; bal;
+    }
+
+    void display() {
+        cout &lt;&lt; name &lt;&lt; " " &lt;&lt; acc &lt;&lt; " " &lt;&lt; bal;
+    }
+};
+
+int main() {
+    BankEmployee e;
+    e.input();
+    e.display();
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 5
+#include &lt;iostream&gt;
+using namespace std;
+
+int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }
+
+int main() {
+    cout &lt;&lt; add(5, 6) &lt;&lt; endl;
+    cout &lt;&lt; add(2.5, 3.5);
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 6
+#include &lt;iostream&gt;
+using namespace std;
+
+class Number {
+    int x, y;
+public:
+    Number(int a, int b) : x(a), y(b) {}
+    void operator -() { x = -x; y = -y; }
+    void display() { cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y; }
+};
+
+int main() {
+    Number n(10, -5);
+    -n;
+    n.display();
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 7
+#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+protected:
+    int x, y;
+public:
+    void input() { cin &gt;&gt; x &gt;&gt; y; }
+};
+
+class B {
+public:
+    int add(int a, int b) { return a + b; }
+};
+
+class C : public A, public B {
+public:
+    void show() { cout &lt;&lt; add(x, y); }
+};
+
+int main() {
+    C obj;
+    obj.input();
+    obj.show();
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 8
+#include &lt;iostream&gt;
+using namespace std;
+
+class Alpha {
+protected:
+    int a;
+public:
+    Alpha(int x) : a(x) {}
+};
+
+class Beta : public Alpha {
+protected:
+    int b;
+public:
+    Beta(int x, int y) : Alpha(x), b(y) {}
+};
+
+class Gamma : public Beta {
+    int c;
+public:
+    Gamma(int x, int y, int z) : Beta(x, y), c(z) {}
+    void display() { cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; c; }
+};
+
+int main() {
+    Gamma g(1,2,3);
+    g.display();
+    return 0;
+}
+</pre>
+</div>
+
+<div class="program" onclick="copyCode(this)">
+<pre>
+// Program 11
+#include &lt;iostream&gt;
+using namespace std;
+
+double divide(int a, int b) {
+    if (b == 0) throw "Division by zero!";
+    return (double)a / b;
+}
+
+int main() {
+    try {
+        cout &lt;&lt; divide(10, 0);
+    } catch (const char* msg) {
+        cout &lt;&lt; msg;
+    }
+    return 0;
+}
+</pre>
+</div>
+
+<script>
+function copyCode(element) {
+    const text = element.innerText;
+    navigator.clipboard.writeText(text);
+    element.style.borderColor = "#22c55e";
+    setTimeout(() => element.style.borderColor = "#334155", 800);
+}
+</script>
+
+</body>
+</html>
